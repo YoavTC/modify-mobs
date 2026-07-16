@@ -1,0 +1,17 @@
+{
+	"pack": {
+		"description": [
+			{
+				"text": "modify-mobs v1.0\n",
+				"color": "dark_gray"
+			},
+			{
+				"text": "www.yoavtc.work",
+				"color": "blue",
+				"underlined": true
+			}
+		],
+		"min_format": 107,
+		"max_format": 107
+	}
+}

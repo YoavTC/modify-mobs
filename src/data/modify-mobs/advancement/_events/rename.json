@@ -1,0 +1,15 @@
+{
+	"criteria": {
+		"rename": {
+			"trigger": "player_interacted_with_entity",
+			"conditions": {
+				"item": {
+					"items": "name_tag"
+				}
+			}
+		}
+	},
+	"rewards": {
+		"function": "modify-mobs:_events/on_rename"
+	}
+}
