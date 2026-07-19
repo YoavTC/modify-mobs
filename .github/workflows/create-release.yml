@@ -43,7 +43,7 @@ jobs:
       - name: Build zip
         run: |
           cd src
-          zip -r "../${{ env.ZIP_NAME }}" . -x "*.md" "*.ts" "*.json" ".gitignore" ".git/*"
+          zip -r "../${{ env.ZIP_NAME }}" . -x "*.ts" "*.md" ".gitignore" ".git/*"
 
       - name: Create release
         env:
