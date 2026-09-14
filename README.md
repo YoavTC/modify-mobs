@@ -11,7 +11,7 @@ Rename a Name Tag in an Anvil with one of these fields (i.e: `Silent:true`) to m
 
 ### Numeric value
 
-- `Scale 0.5` to `Scale 20` — adjusts mob size
+- `Scale:0.5` to `Scale:20` — adjusts mob size
 
 ### Boolean flags
 
