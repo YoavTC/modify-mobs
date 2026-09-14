@@ -310,3 +310,117 @@ execute if data entity @s {CustomName:"Gravity:0b"} run return run data merge en
 execute if data entity @s {CustomName:"Gravity:0"} run return run data merge entity @s {NoGravity:true,CustomName:{}}
 execute if data entity @s {CustomName:"Gravity:No"} run return run data merge entity @s {NoGravity:true,CustomName:{}}
 execute if data entity @s {CustomName:"Gravity:no"} run return run data merge entity @s {NoGravity:true,CustomName:{}}
+
+# === DAMAGE ===
+execute if data entity @s {CustomName:"NoDamage:true"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+execute if data entity @s {CustomName:"NoDamage:True"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+execute if data entity @s {CustomName:"NoDamage:1b"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+execute if data entity @s {CustomName:"NoDamage:1"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+execute if data entity @s {CustomName:"NoDamage:Yes"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+execute if data entity @s {CustomName:"NoDamage:yes"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+execute if data entity @s {CustomName:"NoDamage:false"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"NoDamage:False"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"NoDamage:0b"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"NoDamage:0"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"NoDamage:No"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"NoDamage:no"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:true"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:True"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:1b"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:1"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:Yes"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:yes"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:false"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:False"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:0b"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:0"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:No"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+execute if data entity @s {CustomName:"Damage:no"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:-1}],CustomName:{}}
+
+# === PASSIVE ===
+execute if data entity @s {CustomName:"Passive:true"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:true"} run team join modify-mobs.passive
+execute if data entity @s {CustomName:"Passive:true"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Passive:True"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:True"} run team join modify-mobs.passive
+execute if data entity @s {CustomName:"Passive:True"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Passive:1b"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:1b"} run team join modify-mobs.passive
+execute if data entity @s {CustomName:"Passive:1b"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Passive:1"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:1"} run team join modify-mobs.passive
+execute if data entity @s {CustomName:"Passive:1"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Passive:Yes"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:Yes"} run team join modify-mobs.passive
+execute if data entity @s {CustomName:"Passive:Yes"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Passive:yes"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:yes"} run team join modify-mobs.passive
+execute if data entity @s {CustomName:"Passive:yes"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Passive:false"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:false"} run team leave @s
+execute if data entity @s {CustomName:"Passive:false"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Passive:False"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:False"} run team leave @s
+execute if data entity @s {CustomName:"Passive:False"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Passive:0b"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:0b"} run team leave @s
+execute if data entity @s {CustomName:"Passive:0b"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Passive:0"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:0"} run team leave @s
+execute if data entity @s {CustomName:"Passive:0"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Passive:No"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:No"} run team leave @s
+execute if data entity @s {CustomName:"Passive:No"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Passive:no"} positioned as @s run team join modify-mobs.passive @a[distance=..10]
+execute if data entity @s {CustomName:"Passive:no"} run team leave @s
+execute if data entity @s {CustomName:"Passive:no"} run return run data merge entity @s {CustomName:{}}
+
+# === MOUNT ===
+execute if data entity @s {CustomName:"Mount:true"} positioned as @s run summon minecraft:interaction ~ ~ ~ {height:0.2,Tags:[modify-mobs.saddle_uninitialized]}
+execute if data entity @s {CustomName:"Mount:true"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:true"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:true"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Mount:True"} positioned as @s run summon minecraft:interaction ~ ~ ~ {height:0.2,Tags:[modify-mobs.saddle_uninitialized]}
+execute if data entity @s {CustomName:"Mount:True"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:True"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:True"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Mount:1b"} positioned as @s run summon minecraft:interaction ~ ~ ~ {height:0.2,Tags:[modify-mobs.saddle_uninitialized]}
+execute if data entity @s {CustomName:"Mount:1b"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:1b"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:1b"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Mount:1"} positioned as @s run summon minecraft:interaction ~ ~ ~ {height:0.2,Tags:[modify-mobs.saddle_uninitialized]}
+execute if data entity @s {CustomName:"Mount:1"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:1"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:1"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Mount:Yes"} positioned as @s run summon minecraft:interaction ~ ~ ~ {height:0.2,Tags:[modify-mobs.saddle_uninitialized]}
+execute if data entity @s {CustomName:"Mount:Yes"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:Yes"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:Yes"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Mount:yes"} positioned as @s run summon minecraft:interaction ~ ~ ~ {height:0.2,Tags:[modify-mobs.saddle_uninitialized]}
+execute if data entity @s {CustomName:"Mount:yes"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:yes"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:yes"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Mount:false"} positioned as @s run kill @n[type=interaction,tag=modify-mobs.saddle]
+execute if data entity @s {CustomName:"Mount:false"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:false"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:false"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Mount:False"} positioned as @s run kill @n[type=interaction,tag=modify-mobs.saddle]
+execute if data entity @s {CustomName:"Mount:False"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:False"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:False"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Mount:0b"} positioned as @s run kill @n[type=interaction,tag=modify-mobs.saddle]
+execute if data entity @s {CustomName:"Mount:0b"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:0b"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:0b"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Mount:0"} positioned as @s run kill @n[type=interaction,tag=modify-mobs.saddle]
+execute if data entity @s {CustomName:"Mount:0"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:0"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:0"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Mount:No"} positioned as @s run kill @n[type=interaction,tag=modify-mobs.saddle]
+execute if data entity @s {CustomName:"Mount:No"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:No"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:No"} run return run data merge entity @s {CustomName:{}}
+execute if data entity @s {CustomName:"Mount:no"} positioned as @s run kill @n[type=interaction,tag=modify-mobs.saddle]
+execute if data entity @s {CustomName:"Mount:no"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s
+execute if data entity @s {CustomName:"Mount:no"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}
+execute if data entity @s {CustomName:"Mount:no"} run return run data merge entity @s {CustomName:{}}

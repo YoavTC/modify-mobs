@@ -64,6 +64,29 @@ async function generate(path: string) {
 		data += "\n" + buildNoGravityField("Gravity", booleanAlias, true);
 	});
 
+	// No Damage
+	data += "\n\n" + "# === DAMAGE ===";
+	booleanAliases.forEach((booleanAlias) => {
+		data += "\n" + buildAttributeField("NoDamage", booleanAlias, true);
+	});
+
+	// Damage
+	booleanAliases.forEach((booleanAlias) => {
+		data += "\n" + buildAttributeField("Damage", booleanAlias, false);
+	});
+
+	// Passive
+	data += "\n\n" + "# === PASSIVE ===";
+	booleanAliases.forEach((booleanAlias) => {
+		data += "\n" + buildPassiveField("Passive", booleanAlias);
+	});
+
+	// Mount
+	data += "\n\n" + "# === MOUNT ===";
+	booleanAliases.forEach((booleanAlias) => {
+		data += "\n" + buildMountField("Mount", booleanAlias);
+	});
+
 	await writeFile(path, data);
 }
 
@@ -95,4 +118,42 @@ function buildNoGravityField(
 	let aliasValue = trueAliases.includes(alias);
 	if (reverse) aliasValue = !aliasValue;
 	return `execute if data entity @s {CustomName:"${fieldName}:${alias}"} run return run data merge entity @s {NoGravity:${aliasValue},CustomName:{}}`;
+}
+
+function buildAttributeField(
+	fieldName: string,
+	alias: string,
+	reverse: boolean = false,
+): string {
+	let aliasValue = trueAliases.includes(alias) ? 1 : -1;
+	if (reverse) aliasValue *= -1;
+
+	return `execute if data entity @s {CustomName:"${fieldName}:${alias}"} run return run data merge entity @s {attributes:[{id:"minecraft:attack_damage",base:${aliasValue}}],CustomName:{}}`;
+}
+
+function buildPassiveField(fieldName: string, alias: string): string {
+	const aliasValue = trueAliases.includes(alias);
+
+	// prettier-ignore
+	const commands: string[] = [
+		`execute if data entity @s {CustomName:"${fieldName}:${alias}"} positioned as @s run team join modify-mobs.passive @a[distance=..10]`,
+		`execute if data entity @s {CustomName:"${fieldName}:${alias}"} run team ` + (aliasValue ? "join modify-mobs.passive" : "leave @s"),
+		`execute if data entity @s {CustomName:"${fieldName}:${alias}"} run return run data merge entity @s {CustomName:{}}`,
+	];
+
+	return commands.join("\n");
+}
+
+function buildMountField(fieldName: string, alias: string): string {
+	const aliasValue = trueAliases.includes(alias);
+
+	// prettier-ignore
+	const commands: string[] = [
+		`execute if data entity @s {CustomName:"${fieldName}:${alias}"} positioned as @s run ` + (aliasValue ? "summon minecraft:interaction ~ ~ ~ {height:0.2,Tags:[modify-mobs.saddle_uninitialized]}" : "kill @n[type=interaction,tag=modify-mobs.saddle]"),
+		`execute if data entity @s {CustomName:"${fieldName}:${alias}"} run ride @n[type=interaction,tag=modify-mobs.saddle_uninitialized,distance=..3] mount @s`,
+		`execute if data entity @s {CustomName:"${fieldName}:${alias}"} on passengers run data merge entity @s {Tags:['modify-mobs.saddle']}`,
+		`execute if data entity @s {CustomName:"${fieldName}:${alias}"} run return run data merge entity @s {CustomName:{}}`,
+	];
+
+	return commands.join("\n");
 }
