@@ -4,8 +4,12 @@
 			"trigger": "player_interacted_with_entity",
 			"conditions": {
 				"entity": {
-					"entity_type": "interaction",
-					"nbt": { "Tags": ["modify-mobs.saddle"] }
+					"type": "entity_properties",
+					"entity": "this",
+					"predicate": {
+						"entity_type": "interaction",
+						"nbt": {"Tags": ["modify-mobs.saddle"]}
+					}
 				}
 			}
 		}
